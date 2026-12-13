@@ -55,8 +55,8 @@ button { font: inherit; }
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(circle closest-side,
-    rgb(var(--light) / .25), rgb(var(--light) / .22) 16%,
-    rgb(var(--light) / .15) 39%, rgb(var(--light) / .06) 65%,
+    rgb(var(--light) / .36), rgb(var(--light) / .31) 16%,
+    rgb(var(--light) / .21) 39%, rgb(var(--light) / .08) 65%,
     rgb(var(--light) / .01) 88%, rgb(var(--light) / 0));
 }
 
@@ -89,11 +89,11 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero::before {
-    animation: sage-light 15s ease-in-out infinite alternate;
+    animation: sage-light 11s ease-in-out 6 alternate both;
   }
 
   .hero::after {
-    animation: warm-light 19s ease-in-out infinite alternate;
+    animation: warm-light 16s ease-in-out 4 alternate both;
   }
 
   @supports (animation-timeline: view()) {
@@ -106,8 +106,8 @@ button { font: inherit; }
 }
 
 @keyframes sage-light {
-  from { opacity: .45; transform: translate3d(0, 0, 0); }
-  to { opacity: 1; transform: translate3d(-17%, 10%, 0); }
+  from { opacity: .55; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; transform: translate3d(-28%, 16%, 0); }
 }
 
 @keyframes warm-light {
@@ -1228,4 +1228,67 @@ blockquote, q { hanging-punctuation:first last; }
 
 @media (max-width: 350px) {
   .hero-citation strong span { display: none; }
+}
+
+/* Phone layouts use one moving light and keep the lower sections static. */
+@media (max-width: 700px) {
+  .hero::before {
+    top: 6rem;
+    width: min(19rem, 72%);
+  }
+
+  .hero::after,
+  .work::before,
+  .about::before {
+    animation: none;
+  }
+
+  .preview-steps button,
+  .preview-playback,
+  .copy-button {
+    min-height: 44px;
+  }
+}
+
+.hero-project-route i {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  background: none;
+}
+
+.hero-project-route i::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e2c7a3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-project-route i {
+    transition: transform .45s cubic-bezier(.2, .7, .3, 1);
+  }
+
+  .hero-project:focus-visible .hero-project-route i {
+    transform: translateX(calc(100% - 5px));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-project:hover .hero-project-route i {
+    transform: translateX(calc(100% - 5px));
+  }
+
+  .hero-links .text-link {
+    transition: transform .2s ease-out, color .2s, border-color .2s;
+  }
+
+  .hero-links .text-link:hover {
+    transform: translateY(-2px);
+  }
 }

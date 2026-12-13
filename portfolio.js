@@ -127,3 +127,24 @@ copyButton.addEventListener('click', async () => {
 });
 
 document.getElementById('year').textContent = String(new Date().getFullYear());
+
+
+// Play a short press animation for controls that keep the visitor on this page.
+const reducedInterfaceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const pressAnimations = new WeakMap();
+
+document.addEventListener('click', (event) => {
+  if (reducedInterfaceMotion.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const control = event.target.closest(
+    '.site-nav a, .hero-links a[href^="#"], .hero-project, .preview-steps button, ' +
+    '[data-preview-playback], [data-copy-email], .siteiq-prompts button'
+  );
+  if (!control?.animate || control.disabled) return;
+
+  pressAnimations.get(control)?.cancel();
+  pressAnimations.set(control, control.animate(
+    [{ scale: '1' }, { scale: '.96', offset: .34 }, { scale: '1' }],
+    { duration: 230, easing: 'ease-out' }
+  ));
+});
