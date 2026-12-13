@@ -39,7 +39,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("assets/film-grain.png") repeat;
-  opacity: .48;
+  opacity: .26;
 }
 
 h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
@@ -1467,7 +1467,7 @@ blockquote, q { hanging-punctuation:first last; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-hover-field {
-    --spotlight-diameter: 27rem;
+    --spotlight-diameter: 32rem;
     position: absolute;
     /* Let the entire gradient fade above and below the hover area. */
     inset-block: calc(var(--spotlight-diameter) / -2);
@@ -1486,16 +1486,19 @@ blockquote, q { hanging-punctuation:first last; }
     aspect-ratio: 1;
     opacity: 0;
     background: radial-gradient(circle closest-side,
-      #83a78b59, #83a78b4d 20%, #83a78b33 42%, #83a78b16 65%, #83a78b03 88%, #83a78b00);
-    transition: opacity .28s ease-out;
+      #566c6254, #566c624a 22%, #566c622a 48%, #566c6211 69%, #566c6200 96%);
+    transition: opacity .5s ease-out;
   }
 
   .hero-hover-field > span::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, #e2efcb66 1px, transparent 1.5px) 0 0 / 17px 17px;
-    mask-image: radial-gradient(circle closest-side, #000c 6%, #0008 34%, #0002 64%, #0000 88%);
+    background:
+      linear-gradient(148deg, transparent 38%, #0d181733 44%, #a2baac34 47%, transparent 56%),
+      linear-gradient(37deg, transparent 29%, #0c171749 36%, #a2baac2b 39%, transparent 48%),
+      linear-gradient(102deg, transparent 56%, #101c1b3b 63%, #adbbb329 65%, transparent 73%);
+    mask-image: radial-gradient(ellipse closest-side, #000 12%, #000b 45%, #0003 75%, transparent);
   }
 
   .hero-hover-field[data-active] > span {
@@ -1547,5 +1550,13 @@ blockquote, q { hanging-punctuation:first last; }
     background-size: 100% .32em;
     background-position: left bottom;
     background-repeat: no-repeat;
+  }
+}
+
+
+@media (max-width: 700px) {
+  body::before {
+    background-size: 108px 108px;
+    opacity: .14;
   }
 }
