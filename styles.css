@@ -1227,7 +1227,7 @@ blockquote, q { hanging-punctuation:first last; }
 }
 
 @media (max-width: 350px) {
-  .hero-citation strong span { display: none; }
+  .hero-citation strong { overflow-wrap: anywhere; }
 }
 
 /* Phone layouts use one moving light and keep the lower sections static. */
@@ -1290,5 +1290,161 @@ blockquote, q { hanging-punctuation:first last; }
 
   .hero-links .text-link:hover {
     transform: translateY(-2px);
+  }
+}
+
+
+.hero-project-visual {
+  min-height: clamp(136px, 15vw, 192px);
+  padding: clamp(10px, 1.75vw, 22px);
+}
+
+.hero-document {
+  overflow: hidden;
+}
+
+.hero-evidence {
+  padding-top: 5px;
+  border-top: 1px solid #51594f;
+  line-height: 1.35;
+}
+
+.hero-scan {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background: linear-gradient(to bottom, #d6eac600, #d6eac612 70%, #d6eac64a);
+  pointer-events: none;
+}
+
+.project-preview .preview-card-header {
+  position: relative;
+  padding-right: 42px;
+}
+
+.project-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 3px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid #3e4a3d;
+  border-radius: 7px;
+  background: #232922;
+}
+
+.project-mark i {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #a6ba9e;
+  transform-origin: left center;
+}
+
+.project-mark--document i:nth-child(2) { width: 70%; }
+.project-mark--document i:nth-child(3) { width: 84%; }
+.project-mark--signal {
+  grid-template-columns: repeat(3, 1fr);
+  align-content: end;
+  align-items: end;
+  background: #22262d;
+  border-color: #3f495b;
+}
+.project-mark--signal i { height: 10px; background: #aab9ce; transform-origin: bottom; }
+.project-mark--signal i:nth-child(2) { height: 17px; }
+.project-mark--signal i:nth-child(3) { height: 12px; }
+.project-mark--cart { background: #2b2520; border-color: #524339; }
+.project-mark--cart i { background: #d8b799; }
+.project-mark--cart i:nth-child(2) { opacity: .65; }
+.project-mark--cart i:nth-child(3) { width: 45%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scan {
+    display: block;
+    animation: document-scan .85s .2s ease-in-out both;
+  }
+
+  .hero-project-route::after {
+    content: "";
+    width: 100%;
+    height: 1px;
+    grid-area: 1 / 1;
+    transform-origin: left;
+    background: #d4e5c8;
+    animation: citation-signal .7s 1s ease-out both;
+  }
+
+  .hero-citation {
+    animation: citation-arrival .56s 1.55s ease-out both;
+  }
+
+  .project-preview:focus-within .project-mark i {
+    animation: project-mark-pulse .45s ease-out both;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-preview .preview-screen,
+  .project-preview .project-mark {
+    transition: transform .2s ease-out, border-color .2s ease-out;
+  }
+
+  .project-preview:hover .preview-screen {
+    transform: translateY(-3px);
+    border-color: #667361;
+  }
+
+  .project-preview:hover .project-mark {
+    transform: translateY(-2px);
+  }
+
+  .project-preview:hover .project-mark i {
+    animation: project-mark-pulse .45s ease-out both;
+  }
+
+  .project-preview:is(:hover, :focus-within) .project-mark i:nth-child(2) { animation-delay: .05s; }
+  .project-preview:is(:hover, :focus-within) .project-mark i:nth-child(3) { animation-delay: .10s; }
+}
+
+@keyframes document-scan {
+  from { transform: translateY(-100%); opacity: 0; }
+  35%, 68% { opacity: 1; }
+  to { transform: translateY(74px); opacity: 0; }
+}
+
+@keyframes citation-signal {
+  from { transform: scaleX(0); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: scaleX(1); opacity: .45; }
+}
+
+@keyframes citation-arrival {
+  from { opacity: .4; transform: translateX(-7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes project-mark-pulse {
+  0% { transform: scale(.55); opacity: .50; }
+  65% { transform: scale(1.10); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .siteiq-prompts button,
+  .siteiq-source {
+    min-height: 44px;
+  }
+
+  .preview-steps button:active,
+  .siteiq-prompts button:active,
+  .preview-playback:active,
+  .site-nav a:active {
+    background: var(--accent-light);
   }
 }

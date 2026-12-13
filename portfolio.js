@@ -132,19 +132,25 @@ document.getElementById('year').textContent = String(new Date().getFullYear());
 // Play a short press animation for controls that keep the visitor on this page.
 const reducedInterfaceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const pressAnimations = new WeakMap();
+const compactPress = window.matchMedia('(max-width: 700px), (pointer: coarse)');
 
 document.addEventListener('click', (event) => {
   if (reducedInterfaceMotion.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
   const control = event.target.closest(
     '.site-nav a, .hero-links a[href^="#"], .hero-project, .preview-steps button, ' +
-    '[data-preview-playback], [data-copy-email], .siteiq-prompts button'
+    '[data-preview-playback], [data-copy-email], .siteiq-prompts button, .siteiq-source, .preview-links a[data-case-link]'
   );
   if (!control?.animate || control.disabled) return;
 
   pressAnimations.get(control)?.cancel();
+  const compact = compactPress.matches;
   pressAnimations.set(control, control.animate(
-    [{ scale: '1' }, { scale: '.96', offset: .34 }, { scale: '1' }],
-    { duration: 230, easing: 'ease-out' }
+    [
+      { scale: '1', opacity: 1 },
+      { scale: compact ? '.91' : '.96', opacity: compact ? .78 : 1, offset: .32 },
+      { scale: '1', opacity: 1 }
+    ],
+    { duration: compact ? 290 : 230, easing: 'ease-out' }
   ));
 });
