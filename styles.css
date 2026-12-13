@@ -1632,3 +1632,29 @@ blockquote, q { hanging-punctuation:first last; }
     padding-left: 14px;
   }
 }
+
+
+@media (max-width: 760px) {
+  .project-lead-feature {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lead-layout {
+    display: contents;
+  }
+
+  .lead-layout > div:first-child {
+    order: 1;
+    padding-block: 35px 23px;
+  }
+
+  .siteiq-capture {
+    order: 2;
+  }
+
+  .lead-ownership {
+    order: 3;
+    margin-top: 28px;
+  }
+}
