@@ -31,6 +31,17 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { position: relative; isolation: isolate; margin: 0; min-block-size:100svh; overflow-wrap:anywhere; }
+/* Fine paper grain is painted once with the page background. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/film-grain.png") repeat;
+  opacity: .48;
+}
+
 h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
 body, h2, h3, h4 { font-size:var(--body); }
 a { color: inherit; text-decoration: none; }
