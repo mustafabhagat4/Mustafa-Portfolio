@@ -1467,10 +1467,10 @@ blockquote, q { hanging-punctuation:first last; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-hover-field {
-    --spotlight-diameter: 32rem;
+    --paper-window-width: 38rem;
+    --paper-window-height: 22rem;
     position: absolute;
-    /* Let the entire gradient fade above and below the hover area. */
-    inset-block: calc(var(--spotlight-diameter) / -2);
+    inset-block: -10rem;
     inset-inline: 0;
     z-index: -1;
     display: block;
@@ -1482,23 +1482,24 @@ blockquote, q { hanging-punctuation:first last; }
     position: absolute;
     top: 0;
     left: 0;
-    width: var(--spotlight-diameter);
-    aspect-ratio: 1;
+    width: var(--paper-window-width);
+    height: var(--paper-window-height);
     opacity: 0;
-    background: radial-gradient(circle closest-side,
-      #566c6254, #566c624a 22%, #566c622a 48%, #566c6211 69%, #566c6200 96%);
-    transition: opacity .5s ease-out;
+    background:
+      linear-gradient(112deg, transparent 0 36%, #d1e0d51a 36.2% 36.7%, transparent 37.1% 48%, #18252218 48.3% 48.8%, transparent 49.2% 63%, #d1e0d512 63.3% 63.7%, transparent 64%),
+      linear-gradient(27deg, transparent 0 25%, #17221f16 25.3% 25.8%, transparent 26.2% 56%, #d1e0d514 56.3% 56.8%, transparent 57.2% 76%, #17221f12 76.3% 76.8%, transparent 77%),
+      repeating-linear-gradient(96deg, transparent 0 42px, #d1e0d50b 43px, transparent 45px 78px);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    mix-blend-mode: soft-light;
+    transition: opacity .35s ease-out;
   }
 
   .hero-hover-field > span::before {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(148deg, transparent 38%, #0d181733 44%, #a2baac34 47%, transparent 56%),
-      linear-gradient(37deg, transparent 29%, #0c171749 36%, #a2baac2b 39%, transparent 48%),
-      linear-gradient(102deg, transparent 56%, #101c1b3b 63%, #adbbb329 65%, transparent 73%);
-    mask-image: radial-gradient(ellipse closest-side, #000 12%, #000b 45%, #0003 75%, transparent);
+    background: linear-gradient(165deg, transparent 40%, #d1e0d512 49%, transparent 58%);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
   }
 
   .hero-hover-field[data-active] > span {
