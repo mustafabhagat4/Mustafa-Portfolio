@@ -42,34 +42,82 @@ button { font: inherit; }
   margin-inline: auto;
 }
 
-.hero {
+.hero, .work, .about {
   position: relative;
   isolation: isolate;
 }
 
-.hero::before {
+.hero::before, .hero::after, .work::before, .about::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 2rem;
-  right: 0;
-  width: min(29rem, 65%);
+  width: min(27rem, 62%);
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(circle closest-side,
-    #62696136, #62696131 18%, #62696124 39%,
-    #6269610f 68%, #62696103 87%, #62696100 100%);
+    rgb(var(--light) / .25), rgb(var(--light) / .22) 16%,
+    rgb(var(--light) / .15) 39%, rgb(var(--light) / .06) 65%,
+    rgb(var(--light) / .01) 88%, rgb(var(--light) / 0));
+}
+
+.hero::before {
+  --light: 110 127 106;
+  top: 1rem;
+  right: 3%;
+}
+
+.hero::after {
+  --light: 122 104 78;
+  bottom: 0;
+  left: 3%;
+  width: min(20rem, 55%);
+  opacity: .55;
+}
+
+.work::before, .about::before {
+  --light: 86 103 94;
+  top: 0;
+  right: 4%;
+}
+
+.about::before {
+  --light: 116 95 76;
+  top: auto;
+  bottom: 0;
+  width: min(18rem, 58%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero::before {
-    animation: ambient-drift 14s ease-in-out 2 alternate both;
+    animation: sage-light 15s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    animation: warm-light 19s ease-in-out infinite alternate;
+  }
+
+  @supports (animation-timeline: view()) {
+    .work::before, .about::before {
+      animation: section-light linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
   }
 }
 
-@keyframes ambient-drift {
-  from { opacity: .55; transform: translate3d(0, 0, 0); }
-  to { opacity: 1; transform: translate3d(-8%, 5%, 0); }
+@keyframes sage-light {
+  from { opacity: .45; transform: translate3d(0, 0, 0); }
+  to { opacity: 1; transform: translate3d(-17%, 10%, 0); }
+}
+
+@keyframes warm-light {
+  from { opacity: .30; transform: translate3d(0, 0, 0); }
+  to { opacity: .75; transform: translate3d(18%, -10%, 0); }
+}
+
+@keyframes section-light {
+  from { opacity: .14; transform: translate3d(0, 1rem, 0); }
+  to { opacity: .8; transform: translate3d(-12%, 0, 0); }
 }
 
 .skip-link {
