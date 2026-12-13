@@ -1448,3 +1448,43 @@ blockquote, q { hanging-punctuation:first last; }
     background: var(--accent-light);
   }
 }
+
+
+.hero-hover-field {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-hover-field {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-hover-field > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 27rem;
+    aspect-ratio: 1;
+    opacity: 0;
+    background: radial-gradient(circle closest-side,
+      #85937859, #8593784d 20%, #85937833 42%, #85937816 65%, #85937803 88%, #85937800);
+    transition: opacity .28s ease-out;
+  }
+
+  .hero-hover-field > span::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #e2efcb66 1px, transparent 1.5px) 0 0 / 17px 17px;
+    mask-image: radial-gradient(circle closest-side, #000c 6%, #0008 34%, #0002 64%, #0000 88%);
+  }
+
+  .hero-hover-field[data-active] > span {
+    opacity: 1;
+  }
+}

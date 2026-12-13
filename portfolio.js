@@ -154,3 +154,42 @@ document.addEventListener('click', (event) => {
     { duration: compact ? 290 : 230, easing: 'ease-out' }
   ));
 });
+
+
+// Only move the cached light layer when a mouse is over the intro.
+const hero = document.querySelector('.hero');
+const hoverField = hero?.querySelector('.hero-hover-field');
+if (hoverField) {
+  const spotlight = hoverField.firstElementChild;
+  const spotlightAvailable = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  );
+  let pendingFrame = null;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  function clearSpotlight() {
+    if (pendingFrame !== null) window.cancelAnimationFrame(pendingFrame);
+    pendingFrame = null;
+    hoverField.removeAttribute('data-active');
+  }
+
+  hero.addEventListener('pointermove', (event) => {
+    if (!spotlightAvailable.matches || event.pointerType !== 'mouse') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pendingFrame !== null) return;
+
+    pendingFrame = window.requestAnimationFrame(() => {
+      pendingFrame = null;
+      const bounds = hoverField.getBoundingClientRect();
+      spotlight.style.transform = 'translate3d(' + (pointerX - bounds.left) + 'px, ' +
+        (pointerY - bounds.top) + 'px, 0) translate(-50%, -50%)';
+      hoverField.setAttribute('data-active', '');
+    });
+  }, { passive: true });
+
+  hero.addEventListener('pointerleave', clearSpotlight);
+  spotlightAvailable.addEventListener('change', clearSpotlight);
+  window.addEventListener('blur', clearSpotlight);
+}
