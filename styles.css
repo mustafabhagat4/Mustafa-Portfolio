@@ -15,7 +15,7 @@
   --ink: #e1e9e4;
   --muted: #a9bab4;
   --line: #354644;
-  --accent: #d0df98;
+  --accent: #c3aa83;
   --accent-light: #293d37;
   --ink-on-accent: #142020;
   --glass-edge: #ffffff26;
@@ -165,7 +165,7 @@ button { font: inherit; }
 .glass-icon { display: inline-grid; place-items: center; }
 
 .headline-period, .section-heading h2 span, .two-column h2 span, .contact h2 span {
-  color: #c8d88c;
+  color: #bda786;
 }
 
 .site-nav {
@@ -214,7 +214,7 @@ button { font: inherit; }
 .hero-credit, .hero-copy, .hero-links { display:flex; align-items:baseline; justify-content:space-between; gap:22px; }
 .hero-credit { color:var(--muted); font-size: var(--body); }
 .hero-credit span:first-child::before {
-  content:""; display:inline-block; width:7px; height:7px; margin:0 10px 2px 0; border-radius:50%; background:#c8d88c;
+  content:""; display:inline-block; width:7px; height:7px; margin:0 10px 2px 0; border-radius:50%; background:#bda786;
 }
 .hero-copy { align-items:flex-end; }
 .hero-links { gap:clamp(16px, 2vw, 30px); flex-shrink:0; }
@@ -382,7 +382,7 @@ h1 {
 .film-pulse-section h3 { margin-bottom:14px; }
 .film-pulse-section strong { color:var(--ink); font-weight:600; }
 .hero-credit span:first-child { color:var(--ink); font-size: var(--lead); font-weight:550; letter-spacing:-.025em; }
-.hero-links a:first-child { border-color:#c8d88c; }
+.hero-links a:first-child { border-color:#bda786; }
 @media (max-width:1050px) {
   .hero .hero-copy { flex-direction:column; align-items:flex-start; gap:24px; }
   .hero .hero-links { flex-wrap:wrap; justify-content:flex-start; gap:12px 22px; }
@@ -938,7 +938,7 @@ h1 {
 .hero-links a, .preview-card-header h3 { color:var(--ink); }
 .hero-links a:is(:hover,:focus-visible), .project-preview:is(:hover,:focus-within) h3,
 .site-nav a[aria-current] { color:var(--accent); border-color:var(--accent); }
-.intro:hover .key-term { background-size:100% .92em; }
+
 @media (prefers-reduced-motion:no-preference) {
   .hero-links a, .preview-card-header h3 { transition:color .2s, border-color .2s; }
 }
@@ -1508,14 +1508,37 @@ blockquote, q { hanging-punctuation:first last; }
   min-height: 44px;
   align-items: center;
   padding: 7px 14px;
-  border: 1px solid #d0df98;
+  border: 1px solid #c3aa83;
   border-radius: 6px;
-  background: #d0df98;
+  background: #c3aa83;
   color: #17221e;
   text-decoration: none;
 }
 
 .hero-links a:first-child:is(:hover, :focus-visible) {
-  background: #dce8ac;
+  background: #d3bc99;
   color: #17221e;
+}
+
+
+/* A short paper strip with irregular diagonal folds and a fine grain. */
+.intro .key-term,
+.screen-result mark {
+  --paper-highlight: #cdb898;
+  --paper-folds: linear-gradient(116deg, transparent 23%,
+    #53422b23 25%, #fff5df55 27%, transparent 32%, transparent 65%,
+    #4d3a252c 69%, #fff5df42 73%, transparent 80%);
+  color: #231f1a;
+  background: var(--paper-folds), url("assets/film-grain.png") repeat, var(--paper-highlight);
+  padding-inline: .16em;
+  box-shadow: none;
+  border-radius: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intro .key-term:hover {
+    --paper-highlight: #dfcdb0;
+  }
 }
