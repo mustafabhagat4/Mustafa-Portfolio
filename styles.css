@@ -183,7 +183,7 @@ button { font: inherit; }
 .site-nav {
   color: var(--ink);
   border: 1px solid var(--glass-edge);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--glass-sheen), rgba(31, 35, 39, .52);
   -webkit-backdrop-filter: blur(18px) saturate(110%);
   backdrop-filter: blur(18px) saturate(110%);
@@ -200,7 +200,7 @@ button { font: inherit; }
 .site-nav a {
   padding-inline: clamp(10px, 1.6vw, 20px);
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 2px;
   color: #d0ddd7;
   white-space: nowrap;
 }
@@ -1136,7 +1136,7 @@ blockquote, q { hanging-punctuation:first last; }
   gap: 14px;
   padding: 18px clamp(14px, 2vw, 26px);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 4px;
   background: var(--glass-sheen), rgba(29, 34, 38, .48);
   -webkit-backdrop-filter: blur(16px) saturate(108%);
   backdrop-filter: blur(16px) saturate(108%);
