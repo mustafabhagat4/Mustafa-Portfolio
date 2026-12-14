@@ -184,8 +184,10 @@ button { font: inherit; }
   color: var(--ink);
   border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: var(--glass-sheen), #1a2928ed;
-  box-shadow: inset 0 1px #ffffff14, 0 6px 20px #0c0d1066;
+  background: var(--glass-sheen), rgba(31, 35, 39, .52);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  backdrop-filter: blur(18px) saturate(110%);
+  box-shadow: inset 0 1px #ffffff18, 0 8px 24px #090a0c55;
 }
 
 
@@ -1114,7 +1116,7 @@ blockquote, q { hanging-punctuation:first last; }
 }
 
 .site-nav {
-  background: var(--glass-sheen), #1a2928;
+  background: var(--glass-sheen), rgba(31, 35, 39, .52);
 }
 
 .hero .hero-copy {
@@ -1135,11 +1137,14 @@ blockquote, q { hanging-punctuation:first last; }
   padding: 18px clamp(14px, 2vw, 26px);
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #192624;
+  background: var(--glass-sheen), rgba(29, 34, 38, .48);
+  -webkit-backdrop-filter: blur(16px) saturate(108%);
+  backdrop-filter: blur(16px) saturate(108%);
+  box-shadow: inset 0 1px #ffffff12, 0 14px 32px #090a0c32;
 }
 
 .hero-project:is(:hover, :focus-visible) {
-  border-color: #7c8a76;
+  border-color: #8b969a;
 }
 
 .hero-project-top {
@@ -1163,7 +1168,7 @@ blockquote, q { hanging-punctuation:first last; }
   padding: 10px;
   border: 1px solid #333632;
   border-radius: 6px;
-  background: #14201e radial-gradient(circle, #4c554957 1px, transparent 1px) 2px 2px / 12px 12px;
+  background: #1d2023 radial-gradient(circle, #66707738 1px, transparent 1px) 2px 2px / 12px 12px;
 }
 
 .hero-document, .hero-citation {
@@ -1173,7 +1178,7 @@ blockquote, q { hanging-punctuation:first last; }
   padding: 10px;
   border: 1px solid #434a41;
   border-radius: 5px;
-  background: #23322c;
+  background: #292d30;
   font-size: var(--small);
 }
 
@@ -1189,7 +1194,7 @@ blockquote, q { hanging-punctuation:first last; }
 
 .hero-document-lines i {
   height: 2px;
-  background: #5b6658;
+  background: #667077;
 }
 
 .hero-document-lines i:nth-child(2) { width: 76%; }
