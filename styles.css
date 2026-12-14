@@ -932,7 +932,7 @@ h1 {
 .key-term {
   color:#d0d8dd;
   font-weight:560;
-  background:linear-gradient(#a1b2bc00,#a1b2bc0a 10%,#a1b2bc34 28%,#a1b2bc42 50%,#a1b2bc34 72%,#a1b2bc0a 90%,#a1b2bc00) left bottom / 100% .32em no-repeat;
+  background:linear-gradient(#a7adb000,#a7adb00a 10%,#a7adb01e 28%,#a7adb028 50%,#a7adb01e 72%,#a7adb00a 90%,#a7adb000) left bottom / 100% .32em no-repeat;
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
 }
@@ -1193,14 +1193,14 @@ blockquote, q { hanging-punctuation:first last; }
 }
 
 .hero-document-lines i:nth-child(2) { width: 76%; }
-.hero-document-lines i:nth-child(3) { width: 90%; background: #a8b8a0; }
+.hero-document-lines i:nth-child(3) { width: 90%; background: #9da49b; }
 .hero-document-lines i:nth-child(4) { width: 56%; }
 
 .hero-project-route {
   display: grid;
   align-items: center;
   height: 1px;
-  background: #788a72;
+  background: #858b83;
 }
 
 .hero-project-route i {
@@ -1209,11 +1209,11 @@ blockquote, q { hanging-punctuation:first last; }
   height: 5px;
   margin-top: -2px;
   border-radius: 50%;
-  background: #b6d2c9;
+  background: #aeb6b4;
 }
 
 .hero-citation strong {
-  color: #d9e2d4;
+  color: #d9d8d0;
   overflow-wrap: normal;
 }
 
@@ -1279,7 +1279,7 @@ blockquote, q { hanging-punctuation:first last; }
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #b6d2c9;
+  background: #aeb6b4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1327,7 +1327,7 @@ blockquote, q { hanging-punctuation:first last; }
   position: absolute;
   inset: 0 0 auto;
   height: 24px;
-  background: linear-gradient(to bottom, #d6eac600, #d6eac612 70%, #d6eac64a);
+  background: linear-gradient(to bottom, #d8d3c600, #d8d3c612 70%, #d8d3c42a);
   pointer-events: none;
 }
 
@@ -1356,7 +1356,7 @@ blockquote, q { hanging-punctuation:first last; }
   display: block;
   width: 100%;
   height: 2px;
-  background: #a6ba9e;
+  background: #a4aaa3;
   transform-origin: left center;
 }
 
@@ -1369,11 +1369,11 @@ blockquote, q { hanging-punctuation:first last; }
   background: #22262d;
   border-color: #3f495b;
 }
-.project-mark--signal i { height: 10px; background: #aab9ce; transform-origin: bottom; }
+.project-mark--signal i { height: 10px; background: #a6adb3; transform-origin: bottom; }
 .project-mark--signal i:nth-child(2) { height: 17px; }
 .project-mark--signal i:nth-child(3) { height: 12px; }
 .project-mark--cart { background: #223330; border-color: #435d56; }
-.project-mark--cart i { background: #a4c7be; }
+.project-mark--cart i { background: #a7b3b1; }
 .project-mark--cart i:nth-child(2) { opacity: .65; }
 .project-mark--cart i:nth-child(3) { width: 45%; }
 
@@ -1389,7 +1389,7 @@ blockquote, q { hanging-punctuation:first last; }
     height: 1px;
     grid-area: 1 / 1;
     transform-origin: left;
-    background: #d4e5c8;
+    background: #d6d0c1;
     animation: citation-signal .7s 1s ease-out both;
   }
 
@@ -1502,7 +1502,7 @@ blockquote, q { hanging-punctuation:first last; }
       linear-gradient(118deg, transparent 20%, #101b1b44 28%, #d1e8df65 31%, transparent 39%,
         transparent 62%, #101b1b55 68%, #d1e8df65 71%, transparent 81%),
       url("assets/film-grain.png"),
-      linear-gradient(#91b7ac77, #91b7ac77);
+      linear-gradient(#b4a37d66, #b4a37d66);
     background-size: 100% .32em;
     background-position: left bottom;
     background-repeat: no-repeat;
